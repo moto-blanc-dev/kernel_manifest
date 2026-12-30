@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com/" review="https://android-review.googlesource.com/" />
+  <remote name="moto" fetch="https://github.com/MotorolaMobilityLLC/" />
+  <remote name="moto-blanc-dev" fetch="https://github.com/moto-blanc-dev/" />
+
+  <default remote="aosp" revision="main-kernel-2026" sync-j="4" />
+
+  <!-- ====================================================================== -->
+  <!-- Motorola Razr Fold (blanc / SM8845 / canoe) Android 17 (6.18) overrides -->
+  <!-- ====================================================================== -->
+  <project path="kernel_platform/build/bazel_common_rules" name="kernel_platform-build-bazel_common_rules" remote="moto-blanc-dev" revision="android17-6.18" />
+  <project path="kernel_platform/build/kernel" name="kernel_platform-build-kernel" remote="moto-blanc-dev" revision="android17-6.18">
+    <linkfile src="kleaf/bazel.sh" dest="kernel_platform/tools/bazel" />
+    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="kernel_platform/MODULE.bazel" />
+    <linkfile src="BUILD.bazel" dest="kernel_platform/build/BUILD.bazel" />
+    <linkfile src="build-tools" dest="kernel_platform/build/build-tools" />
+    <linkfile src="kleaf" dest="kernel_platform/build/kleaf" />
+    <linkfile src="abi" dest="kernel_platform/build/abi" />
+  </project>
+  <project path="kernel_platform/soc-repo" name="kernel-msm" remote="moto-blanc-dev" revision="android17-6.18">
+    <linkfile src="qcom_build_extensions" dest="kernel_platform/build/qcom_build_extensions" />
+    <linkfile src="kleaf-scripts/msm_kernel_extensions.bzl" dest="kernel_platform/build/msm_kernel_extensions.bzl" />
+    <linkfile src="device.bazelrc" dest="kernel_platform/device.bazelrc" />
+    <linkfile src="build_with_bazel.py" dest="kernel_platform/build_with_bazel.py" />
+    <linkfile src="arch/arm64/boot/dts/vendor" dest="kernel_platform/qcom/opensource/devicetree" />
+  </project>
+  <project path="motorola/kernel/modules" name="motorola-kernel-modules" remote="moto-blanc-dev" revision="android17-6.18" />
+  <project path="vendor/qcom/opensource/audio-kernel" name="vendor-qcom-opensource-audio-kernel" remote="moto-blanc-dev" revision="android17-6.18" />
+  <project path="vendor/qcom/opensource/camera-kernel" name="vendor-qcom-opensource-camera-kernel" remote="moto-blanc-dev" revision="android17-6.18" />
+  <project path="vendor/qcom/opensource/graphics-kernel" name="vendor-qcom-opensource-graphics-kernel" remote="moto-blanc-dev" revision="android17-6.18" />
+
+  <!-- ====================================================================== -->
+  <!-- Upstream MotorolaMobilityLLC MMI-A172CW.36-19-4 kernel & techpacks     -->
+  <!-- ====================================================================== -->
+  <project path="kernel_platform/common" name="kernel-common" remote="moto" revision="fbfffc24e1d0803d6c9b92fd3fb42ff7e7a10219" upstream="android-17-release-a172cw.36-19-4" clone-depth="1">
+    <linkfile src="android/gki_system_dlkm_modules" dest="kernel_platform/soc-repo/android/gki_system_dlkm_modules" />
+  </project>
+  <project path="kernel_platform/soc-repo/arch/arm64/boot/dts/vendor" name="kernel-devicetree" remote="moto" revision="ac7f84c37bb7db83c17cb19f1c73f639aafd5f54" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/nxp/opensource/driver" name="vendor-nxp-opensource-driver" remote="moto" revision="a9c0bb80bb45dd922665053f32f79669b73ccf1d" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/audio-devicetree" name="kernel-audio-devicetree" remote="moto" revision="d50b09b2846c0ed74b73940c00a4f96f6dfcbb72" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/bt-devicetree" name="kernel-bt-devicetree" remote="moto" revision="7f092b2296533150d434220d211dc53361e37a47" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/bt-kernel" name="vendor-qcom-opensource-bt-kernel" remote="moto" revision="772b781dddeb70af48f8970047715f15b47b3ce9" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/camera-devicetree" name="kernel-camera-devicetree" remote="moto" revision="dbea3b0938fd828669a0f24da6ec2c1f10701024" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/data-devicetree" name="kernel-data-devicetree" remote="moto" revision="5971f784f7a67a6777aef5df492da697c6232b80" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/data-kernel" name="vendor-qcom-opensource-data-kernel" remote="moto" revision="bb92399ab739985f72f8d9db95740dd4ff1c77c7" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/dataipa" name="kernel-msm-techpack-dataipa" remote="moto" revision="26530979bbd60d44434087e2eff7676c609aaf71" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/datarmnet" name="vendor-qcom-opensource-datarmnet" remote="moto" revision="831bf068a0d2f80ab9c74b965a368e8b7e0868c1" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/datarmnet-ext" name="vendor-qcom-opensource-datarmnet-ext" remote="moto" revision="a67fec893679177d057fd481ab942cd5f0761dc7" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/display-devicetree" name="kernel-display-devicetree" remote="moto" revision="693ba0f7ab641676190cce65d696b680ca4e81d2" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/display-drivers" name="kernel-msm-5.4-techpack-display" remote="moto" revision="67fd2c15d2507b1a5777ed738d619992e4ecebf1" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/dsp-devicetree" name="kernel-dsp-devicetree" remote="moto" revision="96425a26a32f7a7ae3d9f2976ed55bd1724c6a4a" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/dsp-kernel" name="vendor-qcom-opensource-dsp-kernel" remote="moto" revision="815ccfb29af16c06b2fff71ba14fb64d38b20cc8" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/eSE-devicetree" name="kernel-eSE-devicetree" remote="moto" revision="4340808816c466c483f1e93e45081326df97e731" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/eva-devicetree" name="kernel-eva-devicetree" remote="moto" revision="5aed9ea168770df59fe304309c552d86572652d7" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/eva-kernel" name="vendor-qcom-opensource-eva-kernel" remote="moto" revision="309deb2c8db66d84635276168ec2f7871a259c17" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/fingerprint" name="vendor-qcom-opensource-fingerprint" remote="moto" revision="9e5753dad5b1b1ac6cb6e5cbbb8bedfe3c8e4b08" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/fingerprint-devicetree" name="kernel-biometrics-fingerprint-devicetree" remote="moto" revision="25ca7b9a733c1dd32f6724d4c9e69ea607c989ab" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/graphics-devicetree" name="kernel-graphics-devicetree" remote="moto" revision="4422e06ef183d670fb63347a4f0df4f3a2410424" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mm-devicetree" name="kernel-mm-devicetree" remote="moto" revision="0460d288dbf2da5c7f77d122be82d70a233f406a" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mm-drivers" name="vendor-qcom-opensource-mm-drivers" remote="moto" revision="424a1439e2f3d1cbec2b91ddb66e70c139a4d658" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mmrm-devicetree" name="kernel-mmrm-devicetree" remote="moto" revision="abd5e9aec749e025d10e0e0ce83e4eae8965c728" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mmrm-driver" name="vendor-qcom-opensource-mmrm-driver" remote="moto" revision="579a6ce8e663e9f9cda36124200996e0b54bcb1e" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/nfc-devicetree" name="kernel-nfc-devicetree" remote="moto" revision="5c36fb220e85f7786e3ffe53ae10540ca0f2eff4" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/securemsm-kernel" name="vendor-qcom-opensource-securemsm-kernel" remote="moto" revision="cfcbd3dd57d40fc42acaa945857cbeeba5fcd7d1" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/synx-core" name="vendor-qcom-opensource-synx-core" remote="moto" revision="c391bffaadc34e78417e2e8c0e2f3f2c16082b30" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/synx-devicetree" name="kernel-synx-devicetree" remote="moto" revision="6010e0c7e5f6c5eff58d71512b42224882cfbd0d" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/synx-kernel" name="vendor-qcom-opensource-synx-kernel" remote="moto" revision="02ce12be6fef44e1b6e89684adc0db3457ca41c4" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/touch-drivers" name="vendor-qcom-opensource-touch-drivers" remote="moto" revision="090791a5a2b998b0041aba478cb1bb8c3dce5e8d" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/video-devicetree" name="kernel-video-devicetree" remote="moto" revision="8f9438c5af9625ad3f95cd9e8deccbbefd043509" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/video-driver" name="vendor-qcom-opensource-video-driver" remote="moto" revision="1bcebcc0ce457eab156159bb55af3cec993774a4" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan/fw-api" name="vendor-qcom-opensource-wlan-fw-api" remote="moto" revision="8e2724e79824e42f44fb464667506bdd77fc3f07" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan/platform" name="vendor-qcom-opensource-wlan-platform" remote="moto" revision="9c4a7f03d12afbaecbb18f1935809003cda44a04" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan/qca-wifi-host-cmn" name="vendor-qcom-opensource-wlan-qca-wifi-host-cmn" remote="moto" revision="52f16556e112068fb1cf905d9614601a4d5c70f5" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan/qcacld-3.0" name="vendor-qcom-opensource-wlan-qcacld-3.0" remote="moto" revision="33ffca6ea9497f4ee27d2948d7821ac513491fa0" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan/wlan-devicetree" name="kernel-wlan-devicetree" remote="moto" revision="2a87473a678a536e9cacd85caeab9c694a3765b8" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/st/opensource/driver" name="vendor-st-opensource-driver" remote="moto" revision="426d624406153d0e0fb8b777adcfffd9b8c820ac" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+  <project path="vendor/st/opensource/eSE-driver" name="vendor-st-opensource-eSE-driver" remote="moto" revision="8505c898303d08e9ad0a476aca6ab88ea4d97f79" upstream="android-17-release-a172cw.36-19-4" clone-depth="1" />
+
+  <!-- ====================================================================== -->
+  <!-- Upstream AOSP Kleaf / toolchain / bzlmod dependencies (android17-6.18) -->
+  <!-- ====================================================================== -->
+  <project path="kernel_platform/common-modules/trusty" name="kernel/common-modules/trusty" remote="aosp" revision="753a37b7fde455153b4ea95b7e13da4fc7b5ea55" />
+  <project path="kernel_platform/common-modules/wonder" name="kernel/common-modules/wonder" remote="aosp" revision="a65d973890da3140cda12b1a3c7e64bebc702d1b" />
+  <project path="kernel_platform/external/argp-standalone" name="platform/external/argp-standalone" remote="aosp" revision="29ae3b2a652d911463989a0274581553ae210bec" groups="ddk" />
+  <project path="kernel_platform/external/avb" name="platform/external/avb" remote="aosp" revision="514f55780226bd2832b13442e7d59966153c1283" groups="ddk" />
+  <project path="kernel_platform/external/bazel-contrib-bazel_features" name="platform/external/bazel-contrib-bazel_features" remote="aosp" revision="b0305957ee55fc3c2401ec3f2fe476276e350904" groups="ddk-external" />
+  <project path="kernel_platform/external/bazel-contrib-rules_devicetree" name="platform/external/bazel-contrib-rules_devicetree" remote="aosp" revision="1664374016a47b392b1a16df5d460479975c3998" groups="ddk-external" />
+  <project path="kernel_platform/external/bazel-contrib-supply-chain" name="platform/external/bazel-contrib-supply-chain" remote="aosp" revision="23bc331c0a9874dad8a49bcf4fc518613f64c3e1" groups="ddk-external" />
+  <project path="kernel_platform/external/bazel-skylib" name="platform/external/bazel-skylib" remote="aosp" revision="dd13671f0fd8fb53f513e03d56e037a0d88a114f" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-bazel-central-registry" name="platform/external/bazelbuild-bazel-central-registry" remote="aosp" revision="37c7fdc1ef273e518f1ded9495c5fc3afc2dabe9" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-platforms" name="platform/external/bazelbuild-platforms" remote="aosp" revision="3898a9b2e50a74bfb160dc4f0bf1272ec069ec4a" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_cc" name="platform/external/bazelbuild-rules_cc" remote="aosp" revision="404dee97d87af768861d6132d50ff2d05764a330" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_license" name="platform/external/bazelbuild-rules_license" remote="aosp" revision="299fc8d0c4b73b8b02a13e85bb147a1cc68d54e2" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_pkg" name="platform/external/bazelbuild-rules_pkg" remote="aosp" revision="dfa24037af2af74ccbe49c71239bf3e1f57e165c" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_python" name="platform/external/bazelbuild-rules_python" remote="aosp" revision="69d171976d1e64086fc4eaedea0742acf2b431ac" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_rust" name="platform/external/bazelbuild-rules_rust" remote="aosp" revision="4d485a2924e0fe6d4f6e476fbab76b5dd6d70428" groups="ddk-external" />
+  <project path="kernel_platform/external/bazelbuild-rules_shell" name="platform/external/bazelbuild-rules_shell" remote="aosp" revision="c4e9ac5cc4bcaf43c98deade100a1ab2651ead35" groups="ddk-external" />
+  <project path="kernel_platform/external/dtc" name="platform/external/dtc" remote="aosp" revision="fd833bcd3f76d47829dbc923bc11637972fed600" groups="ddk" />
+  <project path="kernel_platform/external/dwarves" name="platform/external/dwarves" remote="aosp" revision="d884153887ce06fec729061016f7a0b412f08fc6" groups="ddk" />
+  <project path="kernel_platform/external/kmod" name="platform/external/kmod" remote="aosp" revision="720e028e1c864ccfb61b2befad2c38f3f511cf86" groups="ddk" />
+  <project path="kernel_platform/external/libcap" name="platform/external/libcap" remote="aosp" revision="6c0cfcad103ffa9fa0feb570644ac925b7ae944c" />
+  <project path="kernel_platform/external/libcap-ng" name="platform/external/libcap-ng" remote="aosp" revision="1ee5524f0bfcbbf9c6e4bc7c6aa2181e902f5d79" />
+  <project path="kernel_platform/external/lz4" name="platform/external/lz4" remote="aosp" revision="1370096b77602666f8e1f2550aaa489b6867939a" groups="ddk" />
+  <project path="kernel_platform/external/obstack" name="platform/external/obstack" remote="aosp" revision="d4e6bd505ba5868e89d00cf1613f1629e31c15cb" groups="ddk" />
+  <project path="kernel_platform/external/pigz" name="platform/external/pigz" remote="aosp" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42" groups="ddk" />
+  <project path="kernel_platform/external/python/absl-py" name="platform/external/python/absl-py" remote="aosp" revision="a63f315f9cc96721e6b78e2ca93a562d9ee913a3" groups="ddk-external" />
+  <project path="kernel_platform/external/rust/android-crates-io" name="platform/external/rust/android-crates-io" remote="aosp" revision="6d25dfba2c7f9c91805f4a783bce9d7ab283f8c5" />
+  <project path="kernel_platform/external/toybox" name="platform/external/toybox" remote="aosp" revision="7c1c6410fe50cd5b5b1c1d4690a43b15ad80df86" groups="ddk" />
+  <project path="kernel_platform/external/zlib" name="platform/external/zlib" remote="aosp" revision="ba77121a327c13eb7a446cde5997df1453a87355" groups="ddk" />
+  <project path="kernel_platform/external/zopfli" name="platform/external/zopfli" remote="aosp" revision="a2eb9ba9578db4a4a0c86234483f13d9cd3ce93b" groups="ddk" />
+  <project path="kernel_platform/external/zstd" name="platform/external/zstd" remote="aosp" revision="b000196fb5a7988dd038b4b856ab6be0f91c1f9e" groups="ddk" />
+  <project path="kernel_platform/prebuilts/build-tools" name="platform/prebuilts/build-tools" remote="aosp" revision="e25d4821f50af3f6e0b87d7751dfd27037445fe5" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/clang-tools" name="platform/prebuilts/clang-tools" remote="aosp" revision="4155cb466dcd9b53c6f873829c53aa6f905449dd" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" remote="aosp" revision="4a7d0a5e443c27d8f68fbd46abfab464e1355a69" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" remote="aosp" revision="b1d5a0acb5df6aed7db41faedd5ff06496df6141" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/jdk/jdk11" name="platform/prebuilts/jdk/jdk11" remote="aosp" revision="b43dc974b874d58e939c51c774276d3ed173e4e1" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" remote="aosp" revision="78af2daf5d9d36fc6e1ddb28ee0d7b6516709eb4" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/ndk-r27" name="toolchain/prebuilts/ndk/r27" remote="aosp" revision="86613fbdf16e5d1528ea2015d8ee00c29cc747ae" groups="ddk" clone-depth="1" />
+  <project path="kernel_platform/prebuilts/rust-toolchain/linux-x86" name="platform/prebuilts/rust-toolchain/linux-x86" remote="aosp" revision="bd37566402c8fca6bededdd4932cd33cc4baa3ab" groups="ddk" clone-depth="1" />
+</manifest>
